@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Melhor IA Agora — custo-benefício em tempo real</title>
-  <meta name="description" content="Ranking dinâmico de custo-benefício dos modelos de IA, combinando inteligência e preço. Dados: Artificial Analysis." />
+  <title>Melhor IA Agora — custo-benefício dos modelos de IA</title>
+  <meta name="description" content="Resultado da última análise e ranking interativo de custo-benefício com a base disponível." />
   <link rel="stylesheet" href="assets/style.css" />
   <script>
     // Aplica o tema salvo (ou ?theme=light|dark) antes do primeiro paint
@@ -26,14 +26,21 @@
         </div>
       </div>
       <p class="subtitle">
-        Qual modelo de IA vale mais a pena <em>neste momento</em>? O ranking abaixo é recalculado
-        automaticamente a partir dos dados independentes do
-        <a href="https://artificialanalysis.ai" target="_blank" rel="noopener">Artificial Analysis</a>:
-        quando um modelo novo entra na briga (ou muda de preço), a conta é refeita.
+        Compare modelos de IA pelo equilíbrio entre inteligência e preço. O resultado da última análise
+        é separado da base usada nos gráficos e filtros abaixo.
       </p>
     </header>
 
-    <!-- Vencedor -->
+    <section class="hero" aria-labelledby="latest-pick">
+      <p class="kicker">Última análise · <time datetime="2026-12-13">13/12/2026</time></p>
+      <h2 class="champ" id="latest-pick">Gemini 4 Neon (xhigh)</h2>
+      <p class="champ-sub">Primeiro lugar no preset Equilibrado entre os modelos elegíveis na rodada.</p>
+      <p class="champ-sub">A atualização automática da base está pausada. A tabela e os gráficos abaixo usam
+        a última base publicada. Para consultar medições mais recentes, veja o
+        <a href="https://artificialanalysis.ai/leaderboards/models">ranking do Artificial Analysis</a>.</p>
+    </section>
+
+    <!-- Líder da base publicada -->
     <section class="hero" id="hero" aria-live="polite"></section>
     <div class="podium" id="podium"></div>
 
@@ -68,7 +75,7 @@
 
     <!-- Ranking -->
     <section class="card">
-      <h2>Ranking de custo-benefício</h2>
+      <h2>Ranking interativo da base publicada</h2>
       <p class="desc">Score = inteligência ajustada ÷ preço ajustado, normalizado para o líder valer 100. O líder aparece em azul; passe o mouse para detalhes.</p>
       <div class="bars" id="bars"></div>
     </section>
@@ -78,7 +85,7 @@
       <h2>Inteligência × preço</h2>
       <p class="desc">Cada ponto é um modelo. Quanto mais acima (inteligente) e mais à esquerda (barato), melhor. A linha cinza é a fronteira de eficiência: nenhum modelo abaixo dela vale a pena no preço em que está.</p>
       <div class="legend" id="scatter-legend">
-        <span class="li"><span class="dot" style="background: var(--accent)"></span> Líder atual</span>
+        <span class="li"><span class="dot" style="background: var(--accent)"></span> Líder da base</span>
         <span class="li"><span class="ln"></span> Fronteira de eficiência</span>
         <span class="li"><span class="dot" style="background: var(--demph)"></span> Demais modelos</span>
       </div>
@@ -87,7 +94,7 @@
 
     <!-- Tabela completa -->
     <section class="card">
-      <h2>Todos os modelos elegíveis</h2>
+      <h2>Modelos elegíveis na base publicada</h2>
       <p class="desc">Clique nos cabeçalhos para ordenar. Preços em US$ por milhão de tokens; “combinado” = 3 partes de entrada para 1 de saída (padrão Artificial Analysis). Latência = segundos até o primeiro token de resposta.</p>
       <div class="table-scroll">
         <table class="rank" id="table"></table>
@@ -105,12 +112,12 @@
         <li><b>P<sub>m</sub></b> — preço combinado em US$ por milhão de tokens (3 entrada : 1 saída).</li>
         <li><b>γ</b> (peso da inteligência) — inteligência no topo é escassa: cada ponto extra de índice custa exponencialmente mais para os laboratórios, então o score recompensa capacidade de forma convexa. γ alto favorece modelos de fronteira.</li>
         <li><b>β</b> (sensibilidade a preço) — β &lt; 1 comprime a escala de preços (que varia 100×+ entre modelos), evitando que qualquer modelo minúsculo e barato domine o ranking. β alto favorece modelos baratos.</li>
-        <li>O resultado é normalizado: o melhor modelo do momento vale <b>100</b> e os demais são relativos a ele.</li>
+        <li>O resultado é normalizado: o modelo mais bem colocado na base vale <b>100</b> e os demais são relativos a ele.</li>
       </ul>
       <p>
         Por padrão o ranking exclui modelos descontinuados e modelos cujo índice ainda é estimado
         (sem avaliação completa), e considera apenas modelos com inteligência mínima ajustável ao lado.
-        Modelos novos entram automaticamente no cálculo na próxima atualização de dados.
+        Os filtros recalculam o resultado para a base publicada, não para a análise destacada acima.
       </p>
     </section>
 

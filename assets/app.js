@@ -106,7 +106,7 @@
       return;
     }
     var top = rank[0], m = top.m;
-    hero.appendChild(el("p", "kicker", "Melhor custo-benefício agora"));
+    hero.appendChild(el("p", "kicker", "Melhor custo-benefício na base publicada"));
     hero.appendChild(el("h2", "champ", m.name));
     var sub = el("p", "champ-sub");
     sub.textContent = (m.creator ? m.creator + " · " : "") +
@@ -391,7 +391,7 @@
   function renderMeta() {
     if (!DATA) return;
     var d = new Date(DATA.fetchedAt);
-    $("updated-at").textContent = "Atualizado em " +
+    $("updated-at").textContent = "Base publicada em " +
       d.toLocaleDateString("pt-BR") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     $("ii-version").textContent = "v" + (DATA.intelligenceIndexVersion || "?");
   }
