@@ -9,13 +9,15 @@ Dados: [Artificial Analysis](https://artificialanalysis.ai) — atribuição obr
 ## Como usar
 
 ```bash
-# 1. Atualizar os dados (gera data/models.json e data/models.js)
-node scripts/update-data.mjs
+# Consultar o ranking atual em privado (configure AA_API_KEY no ambiente)
+node scripts/update-data.mjs --rank-only
 
-# 2. Abrir o site
-#    - duplo clique em index.html funciona (os dados vão embutidos em data/models.js), ou
-npm run dev   # serve em http://localhost:3000
+# Testar a integração sem usar uma chave real
+node --test scripts/update-data.test.mjs
 ```
+
+Abra `index.html` ou rode `npm run dev` para ver o último snapshot do site.
+O preset do CLI é o mesmo Equilibrado da interface.
 
 ## A fórmula
 
@@ -36,30 +38,17 @@ Presets no site: **Equilibrado** (γ=4, β=0,35), **Economia** (γ=3, β=0,5),
 ranking exclui modelos descontinuados, com índice apenas estimado, ou abaixo da
 inteligência mínima escolhida (padrão 40).
 
-## Por que o site é "dinâmico"
+## Fonte e atualização
 
-- O ranking inteiro é **recalculado no navegador** a partir de `data/models.json`:
-  qualquer modelo novo que apareça nos dados entra na conta automaticamente.
-- `scripts/update-data.mjs` busca os dados mais recentes do Artificial Analysis
-  (todos os ~380 modelos com preço e índice publicados).
-- Quando servido via HTTP, o site re-verifica o JSON a cada 15 minutos e
-  re-renderiza sozinho se os dados mudarem.
+O script usa a [API oficial do Artificial Analysis](https://artificialanalysis.ai/data-api)
+e lê todas as páginas. O modo padrão salva os dados de uso interno em
+`.aa-private/` (ignorado pelo Git). `--rank-only` não grava arquivos.
+A cobertura e os campos disponíveis variam por plano; o CLI não pode aplicar
+flags de descontinuação ou estimativa quando a fonte não as fornece.
 
-### Atualização automática
-
-**Local (Windows):** agende uma tarefa diária no Agendador de Tarefas rodando
-`node C:\Users\tulio\projetos-pessoais\best-ai-now\scripts\update-data.mjs`.
-
-**Publicado no GitHub Pages:** o workflow `.github/workflows/update-data.yml`
-já atualiza os dados todo dia às 06:00 (Brasília) e faz commit. Basta subir o
-repositório para o GitHub e ativar o Pages (branch `main`, pasta raiz).
-
-### Fonte de dados
-
-O script extrai o dataset completo embutido nas páginas públicas do Artificial
-Analysis (2 requisições) — é a fonte mais rica: nome curto, flags de modelo
-descontinuado/estimado, janela de contexto, pesos abertos etc. Se a extração
-quebrar (ex.: redesign do site), ele cai automaticamente para a
-[API oficial](https://artificialanalysis.ai/data-api), desde que a variável de
-ambiente `AA_API_KEY` esteja definida (chave gratuita, 100 req/dia; no GitHub,
-cadastre-a como secret `AA_API_KEY` que o workflow já usa).
+O GitHub Pages continua exibindo o último snapshot publicado. A atualização
+pública é opt-in: ative a variável de repositório `AA_PUBLICATION_AUTHORIZED=true`
+e configure o secret `AA_API_KEY` com uma chave comercial somente após confirmar
+que a licença permite a redistribuição neste site. A chave gratuita não permite
+redistribuição. No GitHub Actions o fluxo autorizado roda às 06:00 de Brasília
+ou manualmente. Se a busca falhar, o snapshot anterior fica intacto.

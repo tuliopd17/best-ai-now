@@ -1,1 +1,4 @@
 node_modules/
+
+# Dados da API de uso interno
+.aa-private/

@@ -1,17 +1,38 @@
-# Atualiza os dados diariamente e faz commit — útil quando o site estiver
-# publicado no GitHub Pages (Settings → Pages → branch main, pasta raiz).
 name: Atualizar dados
 
 on:
   schedule:
-    - cron: "0 9 * * *" # todo dia às 09:00 UTC (06:00 em Brasília)
+    - cron: "0 9 * * *"
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update-data.yml
+      - scripts/update-data.mjs
+      - scripts/update-data.test.mjs
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: update-model-data
+  cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testar atualização e classificação
+        run: node --test scripts/update-data.test.mjs
   update:
+    needs: test
+    if: github.event_name != 'push' && vars.AA_PUBLICATION_AUTHORIZED == 'true'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +42,8 @@ jobs:
       - name: Atualizar dados do Artificial Analysis
         env:
           AA_API_KEY: ${{ secrets.AA_API_KEY }}
-        run: node scripts/update-data.mjs
+          AA_PUBLICATION_AUTHORIZED: ${{ vars.AA_PUBLICATION_AUTHORIZED }}
+        run: node scripts/update-data.mjs --publish
       - name: Commit se houver mudança
         run: |
           git config user.name "github-actions[bot]"
